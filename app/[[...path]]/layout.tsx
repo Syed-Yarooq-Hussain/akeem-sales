@@ -10,4 +10,6 @@ import '../globals.css';
 import '../modern.css';
 import {localeFromPath} from '@/lib/i18n';
 import '../languages.css';
+import '../imagery.css';
+import '../brand.css';
 export default async function RootLayout({children,params}:{children:React.ReactNode;params:Promise<{path?:string[]}>}){const lang=localeFromPath((await params).path);return <html lang={lang}><body>{children}</body></html>}
