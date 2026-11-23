@@ -29,6 +29,13 @@ export function ServiceMotion() {
   }, [paused]);
   return <div className="service-motion" data-paused={paused}>
     <div className="motion-top"><span>{t('FROM PLANNING TO DELIVERY')}</span><button type="button" onClick={() => setPaused(value => !value)} aria-label={motionLabels[lang] || motionLabels.en} aria-pressed={!paused}>{paused ? <Play size={16}/> : <Pause size={16}/>}</button></div>
+    <div className="motion-art" aria-hidden="true" data-stage={active}>
+      <svg viewBox="0 0 520 180" fill="none">
+        <path className="motion-track" d="M32 132H112Q144 132 144 100V80Q144 48 176 48H272Q304 48 304 80V100Q304 132 336 132H488"/>
+        <path className="motion-trace" d="M32 132H112Q144 132 144 100V80Q144 48 176 48H272Q304 48 304 80V100Q304 132 336 132H488"/>
+        {[[32,132],[176,48],[336,132],[488,132]].map(([x,y],index)=><g key={index} className={index===active?'motion-node active':'motion-node'}><circle cx={x} cy={y} r="16"/><circle cx={x} cy={y} r="5"/></g>)}
+      </svg>
+    </div>
     <div className="motion-stages">{stages.map((stage, index) => {
       const Icon = icons[index];
       return <button type="button" key={stage} className={active === index ? 'is-active' : ''} aria-pressed={active === index} onClick={() => { setActive(index); setPaused(true); }}><Icon size={22}/><span>{t(stage)}</span><i aria-hidden="true"/></button>;
