@@ -1,0 +1,75 @@
+/* Visual language taken from the local Bau site; Sales content and interactions retained. */
+@font-face{font-family:SalesGrotesk;src:url('/fonts/space-grotesk-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:SalesInter;src:url('/fonts/inter-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+.modern.flagship{--paper:#f4f2ed;--ink:#202527;--copper:#c6a575;--muted:#797d79;--f-soft:#f4f2ed;--f-line:#ffffff30;--sans:SalesInter,'DM Sans',sans-serif;font-family:var(--sans);background:#343a3b;color:var(--paper)}
+.flagship :is(h1,h2,h3){font-family:SalesGrotesk,'DM Sans',sans-serif;font-weight:600;letter-spacing:-.04em}
+.flagship :is(h1,h2) em{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--copper)}
+.flagship .m-header,.flagship.f-home .m-header:not(.is-scrolled),.flagship .m-header.is-scrolled{background:#2b3234;color:var(--paper);border-color:#ffffff26;box-shadow:none}
+.flagship .m-header :is(a,button,select,.m-brand span,.m-brand small){color:var(--paper)}
+.flagship .m-brand>svg{stroke:currentColor}
+.flagship .m-language-select select{background:#2b3234;border-color:#ffffff40}
+.flagship :is(.m-mobile-nav,.m-mega){background:#2b3234;color:var(--paper);border-color:#ffffff30}
+.flagship .m-mega :is(a,p,small,.m-label){color:var(--paper)}
+.flagship .m-button,.flagship .f-hero .m-button,.flagship .m-closing .m-button{background:var(--copper);border-color:var(--copper);color:#171b1d;min-height:52px;padding:17px 23px;font-weight:600}
+.flagship .m-button:hover,.flagship .f-hero .m-button:hover,.flagship .m-closing .m-button:hover{background:var(--paper);border-color:var(--paper);color:#171b1d}
+.flagship .m-header .m-button{color:#171b1d}
+.flagship .f-hero{position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;min-height:740px;height:calc(100svh - 92px);max-height:1000px;background:#2c3435;color:var(--paper);padding:75px 7% 110px;overflow:hidden}
+.flagship .f-hero-content{position:relative;z-index:2;padding:0;width:100%;background:none}
+.flagship .f-hero-photograph{position:absolute;inset:0 0 0 26%;height:100%;min-height:0;margin:0;z-index:-2}
+.flagship .f-hero-image{position:absolute;inset:0;width:100%;height:100%}
+.flagship .f-hero-image img{height:110%;width:100%;object-fit:cover;filter:saturate(.75);opacity:1;object-position:center}
+.flagship .f-hero:before{display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#2c3435 3%,#2c3435ed 27%,#25303370 60%,#25303310 90%),linear-gradient(0deg,#253033b3,transparent 55%)}
+.flagship .f-hero:after{display:none}
+.flagship .f-hero h1{font-size:clamp(62px,6.6vw,102px);line-height:1.04;letter-spacing:-.045em;max-width:980px;margin-bottom:28px;color:var(--paper)}
+.flagship .f-hero h1 em{color:var(--copper);font-size:1em;text-decoration:none}
+.flagship .f-hero .f-eyebrow,.flagship .f-hero .f-eyebrow span{color:var(--copper);font-size:10px;letter-spacing:2px;margin:0 0 27px}
+.flagship .f-hero-bottom{display:block;margin:0}.flagship .f-hero-bottom p{color:#d0d5d2;font-size:15px;max-width:470px}
+.flagship .f-hero .m-actions{display:flex;flex-direction:row;align-items:center;gap:28px;margin-top:30px}
+.flagship .f-hero .m-text-link{color:var(--paper);border-color:#ffffff70}
+.flagship .f-image-caption{background:transparent;color:var(--paper);border:0;left:auto;right:5%;bottom:125px;padding:0;min-width:0;text-shadow:0 1px 10px #000}
+.flagship .f-image-caption strong{font-size:18px;font-family:SalesGrotesk,sans-serif}.flagship .f-image-caption span{font-size:9px;color:var(--copper)}
+.flagship .f-hero-foot{position:absolute;left:7%;right:7%;bottom:0;margin:0;padding:24px 0;border-color:#ffffff30;color:var(--paper)}
+.flagship .f-scroll{color:var(--paper)}
+.flagship .f-perspective,.flagship .f-audience{background:#343a3b;color:var(--paper)}
+.flagship .f-services,.flagship .f-collaboration{background:#2b3234;color:var(--paper)}
+.flagship :is(.f-perspective,.f-services,.f-audience,.f-collaboration) :is(h2,h3){color:var(--paper)}
+.flagship :is(.f-perspective,.f-services,.f-audience,.f-collaboration) :is(p,small){color:#c3cbc6}
+.flagship :is(.f-perspective,.f-services,.f-audience,.f-collaboration) .f-eyebrow{color:var(--copper)}
+.flagship :is(.f-perspective,.f-services,.f-audience,.f-collaboration) h2 em{color:var(--copper)}
+.flagship .f-network-controls button{color:var(--paper);border-color:#ffffff40}.flagship .f-network-controls button[aria-pressed=true]{color:var(--copper);border-color:var(--copper)}
+.flagship .f-network svg{background:#202527}.flagship .f-network-caption{color:#c3cbc6}
+.flagship .f-service-option,.flagship .f-service-option.is-active{background:transparent;color:var(--paper);border-color:#ffffff30;padding-inline:0}
+.flagship .f-service-option.is-active{border-left:2px solid var(--copper);padding-left:16px}
+.flagship .f-service-option.is-active :is(button,a,small){color:var(--copper)}
+.flagship .f-service-option>button{color:var(--paper)}
+.flagship .f-service-option p{color:#c3cbc6}.flagship .f-service-option a{color:var(--paper)}
+.flagship .f-service-context,.flagship .f-service-delivery{background:#202527;color:var(--paper)}
+.flagship .f-service-delivery :is(h3,li,a){color:var(--paper)}.flagship .f-service-delivery li{border-color:#ffffff25}
+.flagship .f-challenges{background:var(--paper);color:var(--ink)}
+.flagship .f-challenges :is(h2,h3,p,button,a,.f-eyebrow){color:var(--ink)}
+.flagship .f-challenges h2 em{color:#856539}.flagship .f-challenges .f-eyebrow{color:#856539}
+.flagship .f-challenge-buttons button{background:transparent;border-color:#20252730;color:var(--ink)}
+.flagship .f-challenge-buttons button[aria-pressed=true]{background:transparent;border-left:2px solid #856539;padding-left:16px}
+.flagship .f-challenge-buttons button span{color:var(--ink)}
+.flagship .f-audience article small{color:var(--copper);border-color:#ffffff30}
+.flagship .f-model-tabs button{background:transparent;color:var(--paper);border-color:#ffffff30}.flagship .f-model-tabs button[aria-pressed=true]{background:transparent;border-top-color:var(--copper);color:var(--copper)}
+.flagship .f-model-tabs button :is(span,strong,small){color:inherit}
+.flagship .f-model-photograph>span{background:var(--copper);color:#171b1d}
+.flagship .m-closing{background:#283133;color:var(--paper);border-top:1px solid #ffffff25;padding-block:85px}
+.flagship .m-closing :is(h2,p,a){color:var(--paper)}.flagship .m-closing h2 em{color:var(--copper)}
+.flagship .m-footer{background:#202527;color:var(--paper)}
+.flagship .m-footer :is(a,p,small,span,h3,h4,h5,.m-brand,.m-footer-base){color:var(--paper)}
+.flagship .m-footer .m-label{color:var(--copper)}.flagship .m-footer svg{stroke:var(--paper)}
+.flagship .m-footer-base{border-color:#ffffff30}
+@media(max-width:800px){.flagship .f-hero{height:auto;min-height:760px;padding:65px 6% 170px}.flagship .f-hero-photograph{inset:0;width:100%;height:100%;margin:0}.flagship .f-hero:before{background:linear-gradient(90deg,#2c3435f2,#25303390),linear-gradient(0deg,#2c3435eb,transparent 70%)}.flagship .f-hero h1{font-size:clamp(50px,9vw,76px)}.flagship .f-hero-content{padding:0}.flagship .f-image-caption{left:6%;right:auto;bottom:105px}.flagship .f-image-caption strong{font-size:15px}.flagship .f-hero-foot{left:6%;right:6%}.flagship .f-hero .m-actions{flex-wrap:wrap;gap:20px}.flagship .f-hero-bottom p{font-size:14px}.flagship .m-mobile-nav{background:#2b3234}.flagship .m-mobile-nav :is(a,button,summary){color:var(--paper)}}
+@media(max-width:540px){.flagship .f-hero{min-height:740px}.flagship .f-service-option.is-active{padding-left:8px}.flagship .f-hero h1{font-size:clamp(46px,11vw,60px)}.flagship .f-hero .f-eyebrow{font-size:9px}.flagship .f-hero-foot{font-size:9px}.flagship .f-hero-foot strong{font-size:11px}.flagship .m-closing{padding-block:55px}}
+@media(prefers-reduced-motion:reduce){.flagship .f-hero-image img{animation:none;transform:none}}
+
+/* Contrast correction for inherited labels on Bau-style dark surfaces. */
+.flagship .m-header .m-language-select{color:var(--paper)}
+.flagship .f-audience article>span{color:var(--copper)}
+.flagship :is(.m-about,.f-about-competencies,.m-contact,.m-work,.m-how,.m-section)>.m-label{color:var(--copper)}
+.flagship .m-about .m-lead{color:var(--paper)}
+.flagship .f-hero h1 em{font-family:SalesGrotesk,'DM Sans',sans-serif;font-style:normal}
+.flagship .f-image-caption :is(span,strong){color:var(--paper)}
+.flagship .careers>.public-state,.flagship .careers .jobs-list>.public-state{color:#fff}

@@ -4,7 +4,7 @@ const imagery: Record<string, {name:string;alt:string}> = {
   'online-sales': {name:'online-sales',alt:'Professional handling online orders with a laptop and phone'},
   'offline-sales': {name:'offline-sales',alt:'Professionals discussing a sales presentation in an office'},
   'marketing-advertising': {name:'marketing',alt:'Creative professionals working with colour swatches and a laptop'},
-  'sales-support-customer-services': {name:'support',alt:'Customer care specialist assisting a customer through a headset'},
+  'sales-support-customer-services': {name:'support-photo-v3',alt:'Customer care specialist assisting a customer through a headset'},
   'business-development-consultancy': {name:'consulting',alt:'Business team working together on a commercial plan'},
 };
 

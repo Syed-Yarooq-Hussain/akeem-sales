@@ -20,7 +20,7 @@ export function BusinessServicePhoto({slug}:{slug:string}) {
     : slug === 'marketing-advertising'
     ? {name:'marketing',alt:'Creative professionals working with colour swatches and a laptop',caption:'Creative production'}
     : slug === 'sales-support-customer-services'
-    ? {name:'support',alt:'Customer care specialist assisting a customer through a headset',caption:'Customer care'}
+    ? {name:'support-photo-v3',alt:'Customer care specialist assisting a customer through a headset',caption:'Customer care'}
     : slug === 'business-development-consultancy'
     ? {name:'consulting',alt:'Business team working together on a commercial plan',caption:'Growth strategy'}
     : null;

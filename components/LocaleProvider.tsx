@@ -3,6 +3,7 @@ import {createContext,useContext,useMemo,useEffect} from 'react';
 import {useRouter} from 'next/navigation';
 import {Globe} from 'lucide-react';
 import {en} from '@/lib/en';
+import {submissionPrivacy} from '@/lib/submission-privacy';
 import {serviceCatalog,collaborationModels} from '@/lib/services';
 import {localeNames,locales,translator,translateData,type Locale,type Dictionary} from '@/lib/i18n';
 function makeValue(lang:Locale,dictionary:Dictionary){
@@ -10,6 +11,9 @@ function makeValue(lang:Locale,dictionary:Dictionary){
  const services=translateData(serviceCatalog,t);
  const href=(page='')=>`/${lang}/${page}${page?'/':''}`;
  const formCopy=translateData({...en,formLabel:'LET’S GET SPECIFIC',formTitle:['Your next move.','Let’s make it happen.'],formIntro:'Tell us what you need and how you would like to work together. We’ll start with a conversation about your priorities.',steps:['Your service','Your market','Your business','Your details'],objective:'Where can we support your business?',objectives:serviceCatalog.map(s=>s.title),message:'Hello Black Meridian, I would like to discuss your services.'},t);
+ const privacy=submissionPrivacy(lang);
+ formCopy.consent=privacy.consent;formCopy.privacyIntro=privacy.intro;
+ formCopy.privacySections=formCopy.privacySections.map((section,index)=>index===0?[section[0],privacy.body]:section);
  return {lang,t,href,formCopy,serviceCatalog:services,collaborationModels:translateData(collaborationModels,t),contact:(service='',model='')=>`${href('contact')}?${new URLSearchParams({service,model})}#growth`};
 }
 const LocaleContext=createContext(makeValue('en',{}));

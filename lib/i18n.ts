@@ -5,7 +5,8 @@ export function isLocale(value:string):value is Locale{return value in localeNam
 export function localeFromPath(path:string[]=[]):Locale{return isLocale(path[0]||'')?path[0] as Locale:'en';}
 export type Dictionary=Record<string,string>;
 export async function getDictionary(lang:Locale):Promise<Dictionary>{if(lang==='en')return {};return (await import(`./locales/${lang}.json`)).default;}
-export function translator(dictionary:Dictionary){return (text:string)=>(dictionary[text]||text).replace(/&amp;/g,'&');}
+const protectedBrandNames=new Set(['BLACK MERIDIAN','Black Meridian','BLACK MERIDIAN GLOBAL','Black Meridian Global','SALES & CONSULTING','BLACK MERIDIAN SALES & CONSULTING LTD.']);
+export function translator(dictionary:Dictionary){return (text:string)=>protectedBrandNames.has(text)?text:(dictionary[text]||text).replace(/&amp;/g,'&');}
 export function translateData<T>(value:T,t:(s:string)=>string):T{
  if(typeof value==='string')return t(value) as T;
  if(Array.isArray(value))return value.map(v=>translateData(v,t)) as T;

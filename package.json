@@ -7,7 +7,9 @@
                     "build":  "next build",
                     "start":  "node scripts/serve.mjs",
                     "typecheck":  "tsc --noEmit",
-                    "qa":  "node scripts/modern-qa.mjs"
+                    "qa":  "node scripts/modern-qa.mjs",
+                    "test:public-api": "node --test scripts/public-api.test.cjs",
+                    "qa:public-api": "node scripts/public-integration-qa.mjs"
                 },
     "dependencies":  {
                          "@fontsource/cormorant-garamond":  "^5.2.0",

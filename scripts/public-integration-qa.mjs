@@ -1,0 +1,21 @@
+import {chromium,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+const base=process.env.QA_BASE||'http://127.0.0.1:5173';
+const browser=await chromium.launch({channel:'chrome',headless:true});const context=await browser.newContext();const page=await context.newPage();
+const id='11111111-1111-4111-8111-111111111111';const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const job={id,title:'QA Consultant',department:'Sales',location:'Berlin',employmentType:'FullTime',salaryRange:'EUR 50,000',description:'Line one\n<script>window.injected=true</script>',requirements:'Experience'};
+try{
+ if(process.env.QA_SKIP_LIVE!=='1'){const live=await page.request.get('http://localhost:3002/api/public/websites/blackmeridian-global/jobs?page=1&limit=20');assert.equal(live.status(),200);assert(Array.isArray((await live.json()).data));console.log('Live backend listing verified (direct request; CORS must match preview origin).');}
+ else console.log('Live backend preflight explicitly skipped; remaining browser checks use simulated responses.');let contact,application;
+ await page.route('**/api/public/websites/blackmeridian-global/**',async route=>{const req=route.request();let body=job,status=200;if(req.url().endsWith('/contact')){contact=req.postDataJSON();body={id,message:'Submission received'};status=201;}else if(req.url().endsWith('/apply')){application={body:req.postData(),type:req.headers()['content-type']};body={id,message:'Application received'};status=201;}else if(req.url().includes('/jobs?'))body={data:[job],total:21,page:1,limit:20};await route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});});
+ await page.goto(base+'/en/careers/');await expect(page.locator('.job-listing')).toHaveCount(1);await page.locator('.jobs-pagination a').last().click();await expect(page).toHaveURL(/page=2/);
+ await page.goto(base+'/en/careers/job/?jobId='+id);await expect(page.locator('h1')).toHaveText(job.title);await expect(page.locator('.job-text').first()).toHaveText(job.description);assert.equal(await page.evaluate(()=>window.injected),undefined);
+ for(const width of [1440,768,390,320]){await page.setViewportSize({width,height:950});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'overflow '+width);}
+ const form=page.locator('.job-application form');await form.locator('[name=applicantName]').fill('QA Applicant');await form.locator('[name=email]').fill('qa@example.com');await form.locator('[name=cv]').setInputFiles({name:'cv.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 QA')});await form.locator('[type=checkbox]').check();
+ const axe=await new AxeBuilder({page}).include('.careers').withTags(['wcag2a','wcag2aa']).analyze();assert.deepEqual(axe.violations.map(v=>v.id),[]);
+ await form.locator('[type=submit]').click();await expect(page.locator('.public-success')).toBeVisible();assert.match(application.type,/multipart\/form-data; boundary=/);for(const field of ['applicantName','email','cv'])assert(application.body.includes('name="'+field+'"'));
+ await page.goto(base+'/en/contact/');const panel=page.locator('.navigator-panel');for(let i=0;i<3;i++){await panel.locator('[type=radio]').first().check();await panel.locator('[type=submit]').click();}for(const [name,value] of Object.entries({name:'QA Contact',company:'Example',email:'qa@example.com',project:'Consulting enquiry'}))await panel.locator('[name='+name+']').fill(value);await panel.locator('[type=checkbox]').check();await panel.locator('[type=submit]').click();await expect(panel.locator('.prepared')).toBeVisible();assert.deepEqual(Object.keys(contact).sort(),['email','message','name','subject']);
+ for(const lang of ['de','fr','es','it','tr','pl','ro','sq','el','uk','bg']){await page.goto(base+'/'+lang+'/careers/');await expect(page.locator('.job-listing')).toHaveCount(1);assert.equal(await page.locator('html').getAttribute('lang'),lang);}
+ assert.deepEqual(errors,[]);console.log('Passed: safe text, pagination link, multipart application, contact JSON, 12 languages, four widths, careers axe scan. POST successes use simulated backend responses.');
+}finally{await browser.close();}

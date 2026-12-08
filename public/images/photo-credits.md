@@ -35,3 +35,15 @@ License: https://www.pexels.com/license/ (checked 2026-11-18).
 - talent-campaign-real-v2.webp (and mobile): Tima Miroshnichenko — https://www.pexels.com/photo/a-model-and-a-photographer-photoshoot-inside-a-studio-7205900/
 
 Brand refresh: team-direction: https://www.pexels.com/photo/3184291/; team-delivery: https://www.pexels.com/photo/3184339/. Illustrative stock photography, not company personnel. Brand reference rendered from user-supplied Black_Meridian_Eierschalenweiss.pdf; original artwork preserved.
+
+## Flagship architectural hero — 29 November 2026
+
+architecture-{640,960,1920}.webp: Scott Webb, https://www.pexels.com/photo/low-angle-photography-of-high-rise-building-305833/ . Pexels license https://www.pexels.com/license/ reviewed 29 November 2026. Responsive WebP compression; CSS monochrome grading. Illustrative architecture, not a Black Meridian office.
+
+## Photography revision — 29 November 2026
+
+city-{640,1440,1920}.webp: Elina Sazonova, https://www.pexels.com/photo/metropolitan-area-1907032/ . workspace-{640,1440,1920}.webp: Bali Demiri, https://www.pexels.com/photo/stylish-interior-of-modern-office-with-glass-walls-3801167/ . Pexels license https://www.pexels.com/license/ . Illustrative city and workspace photography; no company office or market presence implied.
+
+
+## Customer Support replacement — 5 December 2026
+Current support-photo-v3 desktop/mobile assets: MART PRODUCTION, https://www.pexels.com/photo/photo-of-a-woman-in-a-white-shirt-holding-the-microphone-on-her-headset-7709208/ . Pexels License: https://www.pexels.com/license/ . Illustrative real stock photograph; not an agency employee. Replaces support-real-v2 in the service mapping.
